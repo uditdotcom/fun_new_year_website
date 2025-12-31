@@ -1,0 +1,124 @@
+/* Resetting default browser margins */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh; /* Full screen height */
+    background-color: #ffe5ec; /* Cute pastel pink */
+    font-family: 'Fredoka One', cursive; /* Our cute font */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Prevents scrollbars */
+}
+
+.main-card {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 30px; /* Very rounded corners */
+    box-shadow: 0 10px 25px rgba(255, 107, 107, 0.2); /* Soft shadow */
+    max-width: 85%;
+    width: 400px;
+    margin: 20px;
+}
+
+h1 {
+    color: #ff6b6b; /* Soft Red */
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.image-area img {
+    width: 100%;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    border: 8px solid #fff0f3; /* A little frame around the cat */
+}
+
+
+button {
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-family: 'Fredoka One', cursive;
+    border-radius: 50px; /* Pill shape */
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Button "Press" Animation */
+button:hover {
+    transform: translateY(-3px); /* Moves up slightly */
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+button:active {
+    transform: scale(0.95); /* Shrinks slightly when clicked */
+}
+
+/* 1. The Class to HIDE things initially */
+.hidden-area {
+    display: none; /* Invisible! */
+    margin-top: 20px;
+}
+
+/* 2. The New Button Style */
+.qna-btn {
+    background-color: #fff;
+    border: 3px solid #ff6b6b; /* Outline style */
+    color: #ff6b6b;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-family: 'Fredoka One', cursive;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none; /* No underline on text */
+    transition: 0.2s;
+}
+
+.qna-btn:hover {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+/* 3. IMPORTANT: Fix Body Scroll */
+/* Find your existing "body" block at the top and CHANGE "overflow: hidden" to this: */
+body {
+    /* ... keep your other settings ... */
+    overflow-y: auto; /* Allow scrolling up/down if needed */
+    flex-direction: column; /* Stack card and button vertically */
+}
+
+.button-box {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Space between the two buttons */
+    margin-top: 20px;
+}
+
+/* Specific Button Styling */
+#yes-btn {
+    background-color: #4CAF50; /* Nice Green */
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+    z-index: 1;
+}
+
+#no-btn {
+    background-color: #ff6b6b; /* The standard red */
+    /* We need a faster transition for the runaway effect */
+    transition: background-color 0.2s; 
+    position: relative; /* Needed so we can move it around later */
+    z-index: 100;
+}
+
+/* When the "No" button runs away, it gets this class */
+.runaway-btn {
+    position: fixed !important; /* Breaks it out of the card layout */
+    z-index: 1000;
+}
